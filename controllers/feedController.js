@@ -8,6 +8,7 @@ const CATEGORY_LABELS = {
   lunettes:  'Accessoires > Lunettes',
   montres:   'Accessoires > Montres',
   Sacas:     'Accessoires > Sacs',
+  pack_special: 'Bijoux > Pack Spécial',
   autres:    'Bijoux > Autres',
 }
 

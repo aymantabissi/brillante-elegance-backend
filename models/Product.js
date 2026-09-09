@@ -7,7 +7,7 @@ const productSchema = new mongoose.Schema({
   oldPrice: { type: Number, default: 0 },
   category: {
     type: String,
-    enum: ['colliers', 'bracelets', 'bagues', 'lunettes', 'montres', 'autres', 'Sacas'],
+    enum: ['colliers', 'bracelets', 'bagues', 'lunettes', 'montres', 'autres', 'Sacas', 'pack_special'],
     default: 'autres',
   },
   image: { type: String, default: '' },
