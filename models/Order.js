@@ -70,7 +70,7 @@ const orderSchema = new mongoose.Schema(
     // =========================
     paymentStatus: {
       type: String,
-      enum: ['pending', 'paid', 'cancelled'],
+      enum: ['pending', 'paid', 'cancelled', 'return_in_progress', 'returned'],
       default: 'pending',
     },
 
@@ -90,6 +90,7 @@ const orderSchema = new mongoose.Schema(
       enum: [
         'not_processed',
         'not_required',
+        'no_response',
         'shipping',
         'delivered',
       ],

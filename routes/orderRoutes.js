@@ -691,6 +691,8 @@ router.patch(
       'pending',
       'paid',
       'cancelled',
+      'return_in_progress',
+      'returned',
     ]
 
     if (
@@ -781,6 +783,7 @@ router.patch(
     const allowedStatuses = [
       'not_processed',
       'not_required',
+      'no_response',
       'shipping',
       'delivered',
     ]
