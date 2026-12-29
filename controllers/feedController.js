@@ -1,5 +1,6 @@
 import asyncHandler from 'express-async-handler'
 import Product from '../models/Product.js'
+import { loadCategories } from './categoryController.js'
 
 const CATEGORY_LABELS = {
   colliers:  'Bijoux > Colliers',
@@ -28,12 +29,14 @@ const escapeXml = (value) => {
 export const getProductsFeed = asyncHandler(async (req, res) => {
   const siteUrl = (process.env.FRONTEND_URL || 'https://brillanteelegance.ma').replace(/\/$/, '')
 
-  const products = await Product.find()
+  const [products, categories] = await Promise.all([Product.find(), loadCategories()])
+  const labelByCategory = new Map(categories.map((c) => [c.value, c.label]))
 
   const items = products.map((p) => {
     const price = Number(p.price) || 0
     const availability = p.stock > 0 ? 'in stock' : 'out of stock'
-    const productType = CATEGORY_LABELS[p.category] || 'Bijoux'
+    const productType = CATEGORY_LABELS[p.category]
+      || (labelByCategory.has(p.category) ? 'Bijoux > ' + labelByCategory.get(p.category) : 'Bijoux')
     const image = p.image && p.image.startsWith('http') ? p.image : ''
 
     const isWatch = p.category === 'montres'

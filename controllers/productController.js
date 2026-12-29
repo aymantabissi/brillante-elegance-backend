@@ -1,5 +1,6 @@
 import asyncHandler from 'express-async-handler'
 import Product from '../models/Product.js'
+import { categoryExists } from './categoryController.js'
 
 // @desc    Get all products
 // @route   GET /api/products
@@ -42,6 +43,11 @@ export const createProduct = asyncHandler(async (req, res) => {
     throw new Error('Nom et prix sont requis')
   }
 
+  if (category !== undefined && !(await categoryExists(category))) {
+    res.status(400)
+    throw new Error('Catégorie invalide')
+  }
+
   const product = await Product.create({
     name, price, oldPrice, category,
     description, image, images: images || [], stock, hot, discount, freeShipping,
@@ -61,6 +67,12 @@ export const updateProduct = asyncHandler(async (req, res) => {
     res.status(404)
     throw new Error('Produit non trouve')
   }
+
+  if (req.body.category !== undefined && req.body.category !== product.category && !(await categoryExists(req.body.category))) {
+    res.status(400)
+    throw new Error('Catégorie invalide')
+  }
+
   const updated = await Product.findByIdAndUpdate(
     req.params.id,
     { ...req.body },

@@ -5,11 +5,8 @@ const productSchema = new mongoose.Schema({
   description: { type: String, default: '' },
   price: { type: Number, required: true },
   oldPrice: { type: Number, default: 0 },
-  category: {
-    type: String,
-    enum: ['colliers', 'bracelets', 'bagues', 'lunettes', 'montres', 'autres', 'Sacas', 'pack_special'],
-    default: 'autres',
-  },
+  // Valeur d'une Category — verifiee dans productController
+  category: { type: String, default: 'autres' },
   image: { type: String, default: '' },
   images: [{ type: String }],
   stock: { type: Number, default: 0 },
